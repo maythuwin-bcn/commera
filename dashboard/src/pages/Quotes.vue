@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useMediaQuery } from '@vueuse/core'
+import { usePageQuery } from '../utils/pageWidth'
 import { Button, ScrollArea } from 'frappe-ui'
 import { List, ListCell, ListHeader, ListHeaderCell, ListRow, ListRows } from 'frappe-ui/list'
 import AppPageHeader from '../components/AppPageHeader.vue'
@@ -87,7 +87,7 @@ const total = computed(() => quotesRequest.data?.total ?? 0)
 useListScroll(rows)
 
 const isMobile = useIsMobile()
-const isWide = useMediaQuery('(min-width: 1024px)')
+const isWide = usePageQuery('(min-width: 1024px)')
 
 const columns = {
   base: ['minmax(0,1fr)', 'auto'],
@@ -126,7 +126,7 @@ function clearSearch() {
         icon="lucide-sliders-horizontal"
         variant="subtle"
         theme="gray"
-        @click="openSettings('b2b')"
+        @click="openSettings('wholesale')"
       />
     </template>
   </AppPageHeader>
@@ -148,7 +148,7 @@ function clearSearch() {
         :label="__('Open settings')"
         variant="subtle"
         theme="gray"
-        @click="openSettings('b2b')"
+        @click="openSettings('wholesale')"
       />
     </div>
 
